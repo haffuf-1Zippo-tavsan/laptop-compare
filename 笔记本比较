@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MacBook Pro vs Dell G3 15</title>
+    <!-- 预加载苹果系统字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- 引入苹果同款SF Pro字体（中文适配苹方） -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* 全局重置与苹果官网核心规范 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* 严格遵守纯白+纯黑要求，仅用极淡灰做层级区分 */
+            --bg-primary: #ffffff;
+            --text-primary: #000000;
+            --text-secondary: #333333;
+            --text-tertiary: #666666;
+            --border-light: #f5f5f7;
+            --border-medium: #e8e8ed;
+            --shadow-light: rgba(0, 0, 0, 0.04);
+            --shadow-medium: rgba(0, 0, 0, 0.08);
+            /* 苹果官网圆角规范 */
+            --radius-small: 12px;
+            --radius-medium: 20px;
+            --radius-large: 28px;
+            /* 苹果官网动画缓动函数 */
+            --ease-out: cubic-bezier(0.25, 0.1, 0.25, 1);
+            --ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            /* 苹果官网专属字体栈，1:1还原 */
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: opacity 0.3s var(--ease-out);
+        }
+
+        a:hover {
+            opacity: 0.65;
+        }
+
+        /* 容器规范：和苹果官网一致的最大宽度与居中 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .container-narrow {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* 导航栏：苹果官网毛玻璃效果 */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 9999;
+            transition: all 0.4s var(--ease-out);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 52px;
+        }
+
+        .nav-logo {
+            font-size: 17px;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            color: var(--text-secondary);
+        }
+
+        /* 英雄区：苹果官网大标题+产品图布局 */
+        .hero {
+            padding: 140px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 56px;
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+        }
+
+        .hero-text p {
+            font-size: 21px;
+            line-height: 1.4;
+            letter-spacing: -0.01em;
+            color: var(--text-secondary);
+            margin-bottom: 36px;
+        }
+
+        .hero-image {
+            position: relative;
+            width: 100%;
+            height: 420px;
+        }
+
+        .hero-image img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.8s var(--ease-out);
+        }
+
+        .hero:hover .hero-image img {
+            transform: translateY(-6px);
+        }
+
+        /* 苹果官网同款CTA按钮 */
+        .cta-button {
+            display: inline-block;
+            padding: 10px 24px;
+            border-radius: 980px;
+            background: var(--text-primary);
+            color: var(--bg-primary);
+            font-size: 17px;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            transition: all 0.3s var(--ease-out);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            opacity: 0.85;
+            transform: scale(1.02);
+        }
+
+        .cta-button.small {
+            padding: 8px 20px;
+            font-size: 15px;
+            margin-top: 20px;
+        }
+
+        /* 通用区块规范 */
+        .section {
+            padding: 100px 0;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 600;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        /* 滚动渐显动画元素 */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 产品定位卡片：苹果官网同款卡片 */
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        .product-card {
+            padding: 40px;
+            border-radius: var(--radius-large);
+            border: 1px solid var(--border-medium);
+            background: var(--bg-primary);
+            transition: all 0.4s var(--ease-out);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px var(--shadow-light);
+            border-color: var(--border-light);
+        }
+
+        .product-card .card-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: var(--radius-small);
+            background: var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 24px;
+        }
+
+        .product-card h3 {
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        .product-card .card-desc {
+            font-size: 19px;
+            line-height: 1.4;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .product-card ul {
+            list-style: none;
+            flex-grow: 1;
+        }
+
+        .product-card li {
+            font-size: 17px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .product-card li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: var(--text-tertiary);
+        }
+
+        /* 参数对比表：苹果官网同款参数表 */
+        .specs-table-wrapper {
+            border-radius: var(--radius-large);
+            border: 1px solid var(--border-medium);
+            overflow: hidden;
+        }
+
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .specs-table thead {
+            background: var(--border-light);
+        }
+
+        .specs-table th,
+        .specs-table td {
+            padding: 20px 24px;
+            text-align: left;
+            font-size: 17px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .specs-table th {
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .specs-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .specs-table tr:hover td {
+            background: var(--border-light);
+        }
+
+        /* 细节对比网格 */
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .detail-card {
+            padding: 32px;
+            border-radius: var(--radius-medium);
+            border: 1px solid var(--border-medium);
+            transition: all 0.3s var(--ease-out);
+        }
+
+        .detail-card:hover {
+            box-shadow: 0 12px 24px var(--shadow-light);
+        }
+
+        .detail-card h4 {
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin-bottom: 12px;
+        }
+
+        .detail-card p {
+            font-size: 17px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        /* 购买建议区块 */
+        .suggest-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        .suggest-card {
+            padding: 40px;
+            border-radius: var(--radius-large);
+            border: 1px solid var(--border-medium);
+            height: 100%;
+            transition: all 0.4s var(--ease-out);
+        }
+
+        .suggest-card:hover {
+            box-shadow: 0 20px 40px var(--shadow-light);
+        }
+
+        .suggest-card h3 {
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+        }
+
+        .suggest-card p {
+            font-size: 19px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        /* 页脚 */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .footer-content {
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 16px;
+            font-size: 15px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+        }
+
+        footer p {
+            font-size: 14px;
+            color: var(--text-tertiary);
+        }
+
+        /* 响应式适配：和苹果官网一致的移动端优化 */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero-text h1 {
+                font-size: 48px;
+            }
+
+            .hero-image {
+                height: 360px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 100px 0 60px;
+            }
+
+            .hero-text h1 {
+                font-size: 40px;
+            }
+
+            .hero-text p {
+                font-size: 19px;
+            }
+
+            .hero-image {
+                height: 280px;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                font-size: 32px;
+                margin-bottom: 40px;
+            }
+
+            .product-grid,
+            .suggest-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .specs-table th,
+            .specs-table td {
+                padding: 16px 12px;
+                font-size: 15px;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 导航栏 -->
+<header id="navbar">
+    <div class="container">
+        <div class="nav">
+            <a href="#" class="nav-logo">笔记本对比</a>
+            <div class="nav-links">
+                <a href="#overview">产品概览</a>
+                <a href="#specs">参数对比</a>
+                <a href="#detail">详细对比</a>
+                <a href="#suggest">购买建议</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- 英雄区 -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-text fade-in-up">
+                <h1>MacBook Pro<br>vs<br>Dell G3 15</h1>
+                <p>专业创作本与中端游戏本的全方位深度对比，一目了然，清晰直观。</p>
+                <a href="#specs" class="cta-button">查看完整对比</a>
+            </div>
+            <div class="hero-image fade-in-up">
+                <!-- 高清透明背景产品图，苹果官网同款展示 -->
+                <img src="https://raw.githubusercontent.com/justjavac/macbook-air/main/macbook-pro.png" alt="MacBook Pro" style="z-index: 2; left: -10%; top: 0;">
+                <img src="https://i.imgur.com/9X7Z8yL.png" alt="Dell G3 15" style="z-index: 1; right: -10%; top: 10%; opacity: 0.9;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 产品概览区块 -->
+<section class="section" id="overview">
+    <div class="container-narrow">
+        <h2 class="section-title fade-in-up">产品定位</h2>
+        <div class="product-grid">
+            <div class="product-card fade-in-up">
+                <div class="card-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 5.5C4 4.11929 5.11929 3 6.5 3H17.5C18.8807 3 20 4.11929 20 5.5V18.5C20 19.8807 18.8807 21 17.5 21H6.5C5.11929 21 4 19.8807 4 18.5V5.5Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M8 21V17" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M16 21V17" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3>MacBook Pro</h3>
+                <p class="card-desc">高端专业创作设备，专为设计师、视频剪辑师、音乐制作人、开发者打造。</p>
+                <ul>
+                    <li>全金属一体化机身，极简高级设计</li>
+                    <li>专业级视网膜XDR显示屏，色彩精准</li>
+                    <li>超长续航，静音无噪运行</li>
+                    <li>苹果全生态无缝协同，稳定流畅</li>
+                    <li>5年以上超长使用寿命，高保值率</li>
+                </ul>
+                <!-- 苹果官网直达按钮 -->
+                <a href="https://www.apple.com.cn/macbook-pro/" target="_blank" rel="noopener noreferrer" class="cta-button small">
+                    前往苹果官网查看详情
+                </a>
+            </div>
+            <div class="product-card fade-in-up">
+                <div class="card-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 3H16C17.1046 3 18 3.89543 18 5V15C18 16.1046 17.1046 17 16 17H8C6.89543 17 6 16.1046 6 15V5C6 3.89543 6.89543 3 8 3Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M6 17H18" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M8 21H16" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M10 17L10 21" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M14 17L14 21" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3>Dell G3 15</h3>
+                <p class="card-desc">中端游戏笔记本，面向游戏玩家与预算有限的性能需求用户。</p>
+                <ul>
+                    <li>高性能独立显卡，3A游戏流畅运行</li>
+                    <li>Windows系统全软件兼容，扩展性强</li>
+                    <li>丰富接口，无需转接器直连外设</li>
+                    <li>高刷新率电竞屏，游戏体验优秀</li>
+                    <li>高性价比，入门门槛低</li>
+                </ul>
+                <!-- 戴尔官网直达按钮 -->
+                <a href="https://www.dell.com.cn/shop/游戏本/ab/游戏-laptops" target="_blank" rel="noopener noreferrer" class="cta-button small">
+                    前往戴尔官网查看详情
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 参数对比区块 -->
+<section class="section" id="specs">
+    <div class="container-narrow">
+        <h2 class="section-title fade-in-up">核心参数对比</h2>
+        <div class="specs-table-wrapper fade-in-up">
+            <table class="specs-table">
+                <thead>
+                    <tr>
+                        <th>对比项目</th>
+                        <th>MacBook Pro (M3 14英寸)</th>
+                        <th>Dell G3/G15 15</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>起售价</td>
+                        <td>12999 元</td>
+                        <td>4799 元</td>
+                    </tr>
+                    <tr>
+                        <td>机身重量</td>
+                        <td>1.55kg</td>
+                        <td>2.34kg 起</td>
+                    </tr>
+                    <tr>
+                        <td>核心处理器</td>
+                        <td>Apple M3 系列 3nm 芯片</td>
+                        <td>Intel 10代/13代 i5/i7 标压处理器</td>
+                    </tr>
+                    <tr>
+                        <td>图形处理器</td>
+                        <td>集成GPU（最高40核）</td>
+                        <td>独立显卡 GTX1650/RTX4050/RTX4060</td>
+                    </tr>
+                    <tr>
+                        <td>屏幕规格</td>
+                        <td>Liquid 视网膜XDR屏，3024×1964，120Hz ProMotion，P3广色域，1600尼特峰值亮度</td>
+                        <td>15.6英寸FHD屏，1920×1080，144/165Hz，100%sRGB，300尼特亮度</td>
+                    </tr>
+                    <tr>
+                        <td>续航能力</td>
+                        <td>官方最长22小时视频播放，实测办公15小时+</td>
+                        <td>办公场景4-6小时，高负载2小时以内</td>
+                    </tr>
+                    <tr>
+                        <td>操作系统</td>
+                        <td>macOS</td>
+                        <td>Windows 11</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- 详细对比区块 -->
+<section class="section" id="detail">
+    <div class="container-narrow">
+        <h2 class="section-title fade-in-up">详细维度对比</h2>
+        <div class="detail-grid">
+            <div class="detail-card fade-in-up">
+                <h4>性能与体验</h4>
+                <p>MacBook Pro 单核性能极强，视频渲染、代码编译等专业创作场景效率拉满，能效比碾压同级，全程低温静音运行。</p>
+                <p>Dell G3 15 游戏性能全面领先，独立显卡适配所有3A大作，多线程任务表现优秀，可长时间维持高性能释放。</p>
+            </div>
+            <div class="detail-card fade-in-up">
+                <h4>设计与便携性</h4>
+                <p>MacBook Pro 采用一体化再生铝机身，极致轻薄，做工顶尖，质感高级，日常携带毫无压力。</p>
+                <p>Dell G3 15 采用游戏本机甲风格设计，机身偏厚重，便携性一般，胜在接口齐全，无需转接器。</p>
+            </div>
+            <div class="detail-card fade-in-up">
+                <h4>屏幕素质</h4>
+                <p>MacBook Pro 搭载专业级XDR显示屏，超高分辨率、超高亮度、广色域、精准色准，是创作级屏幕。</p>
+                <p>Dell G3 15 搭载高刷新率电竞屏，响应速度快，适配游戏场景，日常使用色彩表现中规中矩。</p>
+            </div>
+            <div class="detail-card fade-in-up">
+                <h4>系统与生态</h4>
+                <p>macOS 稳定流畅，长期使用不卡顿，安全隐私保护完善，与iPhone、iPad等苹果设备无缝协同。</p>
+                <p>Windows 11 软件兼容性极强，几乎覆盖所有游戏、工业软件、企业级工具，可定制性高。</p>
+            </div>
+            <div class="detail-card fade-in-up">
+                <h4>续航与散热</h4>
+                <p>MacBook Pro 续航能力行业标杆，重度使用可坚持一整天，无风扇设计完全静音，高负载也不会明显发烫。</p>
+                <p>Dell G3 15 搭载双风扇多热管散热系统，高负载散热能力优秀，但会产生明显风扇噪音，续航表现一般。</p>
+            </div>
+            <div class="detail-card fade-in-up">
+                <h4>长期使用成本</h4>
+                <p>MacBook Pro 使用寿命长达5-7年，系统更新支持时间长，二手保值率极高，长期使用成本更低。</p>
+                <p>Dell G3 15 硬件支持自行升级，维修成本相对较低，使用寿命3-5年，二手保值率一般。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 购买建议区块 -->
+<section class="section" id="suggest">
+    <div class="container-narrow">
+        <h2 class="section-title fade-in-up">购买建议</h2>
+        <div class="suggest-grid">
+            <div class="suggest-card fade-in-up">
+                <h3>选 MacBook Pro</h3>
+                <p>如果你是设计师、视频剪辑师、音乐制作人、开发者等创意工作者</p>
+                <p>如果你已经拥有iPhone、iPad等苹果设备，追求全生态无缝体验</p>
+                <p>如果你对噪音敏感，需要长时间安静的工作环境，同时追求极致续航</p>
+                <p>如果你预算充足，追求高品质使用体验，希望一台设备能用5年以上</p>
+            </div>
+            <div class="suggest-card fade-in-up">
+                <h3>选 Dell G3 15</h3>
+                <p>如果你是游戏爱好者，经常玩3A大作、网游，需要强大的独立显卡性能</p>
+                <p>如果你需要使用Windows专属的工业软件、行业工具、企业级应用</p>
+                <p>如果你预算有限，希望以较低的价格获得均衡的性能，需要丰富的接口</p>
+                <p>如果你对Windows系统更熟悉，不想适应macOS的操作逻辑</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="https://www.apple.com.cn/" target="_blank" rel="noopener noreferrer">苹果官方网站</a>
+                <a href="https://www.dell.com.cn/" target="_blank" rel="noopener noreferrer">戴尔官方网站</a>
+            </div>
+            <p>MacBook Pro vs Dell G3 15 专业对比页面 · 极致极简版</p>
+        </div>
+    </div>
+</footer>
+
+<!-- JS交互：苹果官网同款滚动动画 -->
+<script>
+    // 导航栏滚动效果
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.05)';
+        } else {
+            navbar.style.boxShadow = 'none';
+        }
+    });
+
+    // 滚动渐显动画
+    const fadeElements = document.querySelectorAll('.fade-in-up');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    });
+
+    fadeElements.forEach(element => {
+        observer.observe(element);
+    });
+</script>
+
+</body>
+</html>
